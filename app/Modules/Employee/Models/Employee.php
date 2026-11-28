@@ -2,7 +2,7 @@
 
 namespace App\Modules\Employee\Models;
 
-use App\Models\User;
+use App\Modules\Identity\Models\User;
 use App\Modules\Organization\Models\Company;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;

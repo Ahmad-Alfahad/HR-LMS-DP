@@ -4,11 +4,14 @@ namespace App\Modules\Employee\Models;
 
 use App\Modules\Organization\Models\OrganizationalPosition;
 use App\Modules\Organization\Models\OrganizationalUnit;
+use App\Modules\Organization\Models\Company;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class EmployeeAssignment extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'company_id',
         'employee_id',
@@ -33,9 +36,7 @@ class EmployeeAssignment extends Model
 
     public function company(): BelongsTo
     {
-        return $this->belongsTo(
-            \App\Modules\Organization\Models\Company::class
-        );
+        return $this->belongsTo(Company::class);
     }
 
     public function organizationalUnit(): BelongsTo

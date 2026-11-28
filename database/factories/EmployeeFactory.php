@@ -2,9 +2,8 @@
 
 namespace Database\Factories;
 
-use App\Models\User;
+use App\Modules\Identity\Models\User;
 use App\Modules\Employee\Models\Employee;
-use App\Modules\Organization\Models\Company;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
