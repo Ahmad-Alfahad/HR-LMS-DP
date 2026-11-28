@@ -5,7 +5,7 @@ namespace App\Modules\Organization\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-
+use App\Support\Enums\ActiveStatus;
 class OrganizationalUnit extends Model
 {
     protected $fillable = [
@@ -22,6 +22,7 @@ class OrganizationalUnit extends Model
     protected function casts(): array
     {
         return [
+            'status' => ActiveStatus::class,
             'start_date' => 'date',
             'end_date' => 'date',
         ];

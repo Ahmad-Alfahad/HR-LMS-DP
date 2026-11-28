@@ -4,7 +4,7 @@ namespace App\Modules\Organization\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-
+use App\Support\Enums\ActiveStatus;
 class OrganizationalPosition extends Model
 {
     protected $fillable = [
@@ -14,6 +14,13 @@ class OrganizationalPosition extends Model
         'description',
         'status',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'status' => ActiveStatus::class,
+        ];
+    }
 
     public function organizationalUnit(): BelongsTo
     {
